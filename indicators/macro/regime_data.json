@@ -1,11 +1,11 @@
 {
   "as_of": "2026-10-01",
-  "updated_utc": "2026-11-23T21:03:20Z",
+  "updated_utc": "2026-11-30T22:13:42Z",
   "baseline": "2015-2019 trend",
-  "regime": "INFLATION",
+  "regime": "REFLATION",
   "growth": {
-    "dir": "Slowing",
-    "score": -0.25
+    "dir": "Improving",
+    "score": 0.03
   },
   "inflation": {
     "dir": "Rising",
@@ -36,19 +36,19 @@
         "score": -1.99
       },
       "Real Income ex-Transfers": {
-        "yoy": 0.54,
-        "accel6m": -0.27,
-        "score": -1.48
+        "yoy": 0.8,
+        "accel6m": 0.64,
+        "score": -1.02
       },
       "Industrial Production": {
-        "yoy": 2.15,
-        "accel6m": 0.72,
-        "score": 0.68
+        "yoy": 1.66,
+        "accel6m": 0.83,
+        "score": 0.57
       },
       "Real Mfg & Trade Sales": {
-        "yoy": 2.51,
-        "accel6m": -0.92,
-        "score": 0.06
+        "yoy": 3.26,
+        "accel6m": 1.32,
+        "score": 1.08
       },
       "Real Retail Sales": {
         "yoy": 2.61,
@@ -58,8 +58,8 @@
     },
     "inflation": {
       "Core PCE": {
-        "yoy": 3.12,
-        "accel6m": 0.02,
+        "yoy": 3.26,
+        "accel6m": 0.18,
         "score": 3.0
       },
       "Core CPI": {
