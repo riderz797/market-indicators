@@ -146,6 +146,15 @@ for ym in all_months:
     un       = unrate.get(ym)
     cpi_curr = cpi.get(ym)
     cpi_prev = cpi.get(shift_ym(ym, 12))
+    if cpi_prev is None:
+        # A year-ago CPI that was never published (Oct 2025, government
+        # shutdown) would otherwise drop this month for good. Use the average
+        # of the months either side, the standard fill for that gap.
+        before, after = cpi.get(shift_ym(ym, 13)), cpi.get(shift_ym(ym, 11))
+        if before is not None and after is not None:
+            cpi_prev = (before + after) / 2
+            print(f"  {ym}: year-ago CPI {shift_ym(ym, 12)} missing, "
+                  f"using the average of {shift_ym(ym, 13)} and {shift_ym(ym, 11)}")
     fed      = fedfunds.get(ym)
     m2_val   = m2.get(ym)
 
@@ -163,7 +172,10 @@ for ym in all_months:
 if new_dates:
     print(f"  {len(new_dates)} new/filled point(s): {new_dates[0]} -> {new_dates[-1]}")
 else:
-    print("  No new months available yet — data is already current.")
+    # Nothing to add: leave the page untouched, so weekly runs don't commit a
+    # page whose only change is the "injected on" date.
+    print("  No new months available yet — data is already current. Page left unchanged.")
+    raise SystemExit(0)
 
 # Merge into sorted combined list
 combined = dict(zip(existing_dates, existing_values))
