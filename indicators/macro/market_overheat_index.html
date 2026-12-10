@@ -10,8 +10,8 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #121212;
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: #1A1A1A;
       font-family: 'JetBrains Mono', 'Cascadia Code', monospace;
       min-height: 100vh;
     }
@@ -21,7 +21,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 14px;
-      color: #CCCCCC;
+      color: #555555;
       text-decoration: none;
       font-size: 12px;
       letter-spacing: 0.5px;
@@ -29,12 +29,12 @@
       top: 12px;
       left: 16px;
       z-index: 100;
-      border: 1px solid #555555;
+      border: 1px solid #D6D6D6;
       border-radius: 6px;
-      background: #3A3A3A;
+      background: #FFFFFF;
       transition: color 0.2s, border-color 0.2s;
     }
-    .back-link:hover { color: #F5C542; border-color: #F5C542; }
+    .back-link:hover { color: #8B6508; border-color: #B8860B; }
 
     .page {
       max-width: 1400px;
@@ -56,9 +56,9 @@
     .badge {
       display: inline-block;
       padding: 3px 10px;
-      background: #3A3A3A;
-      color: #F5C542;
-      border: 1px solid #F5C542;
+      background: rgba(184,134,11,0.08);
+      color: #8B6508;
+      border: 1px solid rgba(184,134,11,0.45);
       border-radius: 4px;
       font-size: 10px;
       letter-spacing: 1.5px;
@@ -67,24 +67,24 @@
       margin-left: 12px;
     }
 
-    h1 { font-size: 22px; font-weight: 700; color: #FFFFFF; letter-spacing: 0.3px; }
+    h1 { font-size: 22px; font-weight: 700; color: #1A1A1A; letter-spacing: 0.3px; }
 
     .subtitle {
       font-size: 11px;
-      color: #C0C0C0;
+      color: #555555;
       letter-spacing: 0.3px;
       margin-top: 6px;
       line-height: 1.6;
     }
 
-    #status-bar { font-size: 11px; color: #C0C0C0; text-align: right; letter-spacing: 0.5px; }
-    #status-bar.error   { color: #ef4444; }
-    #status-bar.loading { color: #F5C542; }
+    #status-bar { font-size: 11px; color: #555555; text-align: right; letter-spacing: 0.5px; }
+    #status-bar.error   { color: #C0392B; }
+    #status-bar.loading { color: #8B6508; }
 
     .chart-container {
       position: relative;
-      background: #3A3A3A;
-      border: 1px solid #505050;
+      background: #FFFFFF;
+      border: 1px solid #E5E5E5;
       border-radius: 8px;
       overflow: hidden;
       margin-bottom: 28px;
@@ -111,8 +111,8 @@
     @media (max-width: 700px) { .meta-grid { grid-template-columns: 1fr; } }
 
     .meta-card {
-      background: #3A3A3A;
-      border: 1px solid #505050;
+      background: #FAFAFA;
+      border: 1px solid #E5E5E5;
       border-radius: 8px;
       padding: 20px 24px;
     }
@@ -120,19 +120,19 @@
     .meta-card-label {
       font-size: 9px;
       letter-spacing: 2px;
-      color: #888888;
+      color: #666666;
       margin-bottom: 12px;
     }
 
-    .meta-card p { font-size: 11px; color: #C0C0C0; line-height: 1.7; }
+    .meta-card p { font-size: 11px; color: #555555; line-height: 1.7; }
 
     .formula-box {
-      background: #2D2D2D;
-      border: 1px solid #555555;
+      background: #FFFFFF;
+      border: 1px solid #E5E5E5;
       border-radius: 6px;
       padding: 14px 18px;
       font-size: 12px;
-      color: #F5C542;
+      color: #8B6508;
       letter-spacing: 0.5px;
       margin-top: 10px;
       text-align: center;
@@ -144,17 +144,17 @@
       align-items: center;
       gap: 10px;
       font-size: 11px;
-      color: #C0C0C0;
+      color: #555555;
       padding: 5px 0;
-      border-bottom: 1px solid #505050;
+      border-bottom: 1px solid #E5E5E5;
     }
     .data-row:last-child { border-bottom: none; }
-    .data-row .sid { color: #F5C542; min-width: 100px; font-size: 10px; }
+    .data-row .sid { color: #8B6508; min-width: 100px; font-size: 10px; }
 
     .footer-note {
       text-align: center;
       font-size: 9px;
-      color: #888888;
+      color: #666666;
       letter-spacing: 2px;
       padding: 12px 0 4px;
     }
@@ -183,10 +183,10 @@
       <div class="watermark">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 200" width="260" height="236">
           <polygon points="50,0 150,0 200,87 150,174 50,174 0,87"
-            fill="none" stroke="white" stroke-width="10" stroke-linejoin="round"/>
+            fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linejoin="round"/>
           <text x="100" y="128" text-anchor="middle"
             font-size="84" font-family="'Segoe UI', system-ui, sans-serif"
-            font-weight="500" fill="white">A</text>
+            font-weight="500" fill="#1A1A1A">A</text>
         </svg>
       </div>
       <div id="chart"></div>
@@ -201,7 +201,7 @@
           &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;<br>
           M2 Money Supply (billions USD)
         </div>
-        <p style="font-size:10px;color:#888;margin-top:12px;line-height:1.6;">
+        <p style="font-size:10px;color:#666;margin-top:12px;line-height:1.6;">
           Peaks when equity prices are high, unemployment is low, inflation is elevated,
           monetary policy is tight, and money supply growth is not absorbing the stress.
           Historically aligns with late-cycle overheating and recession onset.
@@ -215,7 +215,7 @@
         <div class="data-row"><span class="sid">CPIAUCSL</span><span>Consumer Price Index — YoY % derived</span></div>
         <div class="data-row"><span class="sid">FEDFUNDS</span><span>Effective Federal Funds Rate (%)</span></div>
         <div class="data-row"><span class="sid">M2SL</span><span>M2 Money Stock (billions USD)</span></div>
-        <p style="font-size:10px;color:#888;margin-top:14px;line-height:1.6;">
+        <p style="font-size:10px;color:#666;margin-top:14px;line-height:1.6;">
           Recession shading: NBER official US recession dates.<br>
           Data aligned monthly. Series begins ~1960 when all five overlap.
         </p>
@@ -472,7 +472,7 @@
         y0: 0,
         y1: 1,
         fillcolor: '#888888',
-        opacity: 0.18,
+        opacity: 0.15,
         line: { width: 0 },
         layer: 'below',
       }));
@@ -484,7 +484,7 @@
         yref: 'y',
         x0: 0, x1: 1,
         y0: 0, y1: 0,
-        line: { color: '#666666', width: 1, dash: 'dot' },
+        line: { color: '#AAAAAA', width: 1, dash: 'dot' },
       });
 
       // Recession period labels near top
@@ -496,7 +496,7 @@
         yanchor: 'top',
         text: r.label,
         showarrow: false,
-        font: { size: 8, color: '#888888', family: 'JetBrains Mono, monospace' },
+        font: { size: 8, color: '#666666', family: 'JetBrains Mono, monospace' },
       }));
 
       const trace = {
@@ -505,36 +505,36 @@
         x: dates,
         y: values,
         name: 'US Business Cycle Indicator',
-        line: { color: '#F5C542', width: 2 },
+        line: { color: '#B8860B', width: 2 },
         hovertemplate: '<b>%{x|%b %Y}</b><br>Value: %{y:.4f}<extra></extra>',
       };
 
       const layout = {
-        paper_bgcolor: '#3A3A3A',
-        plot_bgcolor:  '#3A3A3A',
-        font: { family: 'JetBrains Mono, monospace', color: '#C0C0C0', size: 10 },
+        paper_bgcolor: '#FFFFFF',
+        plot_bgcolor:  '#FFFFFF',
+        font: { family: 'JetBrains Mono, monospace', color: '#555555', size: 10 },
         margin: { t: 36, r: 60, b: 56, l: 72 },
         xaxis: {
           type: 'date',
-          gridcolor: '#666666',
-          linecolor: '#606060',
-          tickcolor: '#606060',
-          tickfont: { size: 10, color: '#A8A8A8' },
+          gridcolor: '#EEEEEE',
+          linecolor: '#CCCCCC',
+          tickcolor: '#CCCCCC',
+          tickfont: { size: 10, color: '#666666' },
           showspikes: true,
-          spikecolor: '#777777',
+          spikecolor: '#999999',
           spikethickness: 1,
           spikedash: 'dot',
           rangeslider: { visible: false },
         },
         yaxis: {
-          title: { text: 'Index Value', font: { size: 10, color: '#A8A8A8' } },
-          gridcolor: '#666666',
-          linecolor: '#606060',
-          tickcolor: '#606060',
-          tickfont: { size: 10, color: '#A8A8A8' },
+          title: { text: 'Index Value', font: { size: 10, color: '#666666' } },
+          gridcolor: '#EEEEEE',
+          linecolor: '#CCCCCC',
+          tickcolor: '#CCCCCC',
+          tickfont: { size: 10, color: '#666666' },
           zeroline: false,
           showspikes: true,
-          spikecolor: '#777777',
+          spikecolor: '#999999',
           spikethickness: 1,
           spikedash: 'dot',
         },
@@ -542,22 +542,22 @@
         annotations,
         hovermode: 'x unified',
         hoverlabel: {
-          bgcolor: '#454545',
-          bordercolor: '#F5C542',
-          font: { family: 'JetBrains Mono, monospace', size: 11, color: '#FFFFFF' },
+          bgcolor: '#FFFFFF',
+          bordercolor: '#B8860B',
+          font: { family: 'JetBrains Mono, monospace', size: 11, color: '#1A1A1A' },
         },
         legend: {
           x: 0.01, y: 0.99,
           xanchor: 'left', yanchor: 'top',
-          bgcolor: 'rgba(58,58,58,0.92)',
-          bordercolor: '#606060',
+          bgcolor: 'rgba(255,255,255,0.92)',
+          bordercolor: '#E5E5E5',
           borderwidth: 1,
-          font: { size: 10, color: '#C0C0C0' },
+          font: { size: 10, color: '#555555' },
         },
         modebar: {
-          bgcolor: '#3A3A3A',
-          color: '#909090',
-          activecolor: '#F5C542',
+          bgcolor: '#FFFFFF',
+          color: '#999999',
+          activecolor: '#B8860B',
         },
       };
 
