@@ -371,7 +371,7 @@ def main(dry=False):
     latest_obs = min(max(y2d), max(y10d)).isoformat()
     y2w, y10w = weekly_last(y2d), weekly_last(y10d)
 
-    # A week counts once its Friday has passed (same rule as the Market Cycle Clock).
+    # A week counts once its Friday has passed.
     last_complete = monday(date.today() - timedelta(days=5))
     weeks = sorted(w for w in set(y2w) & set(y10w) if w <= last_complete)
     y2 = np.array([y2w[w] for w in weeks])

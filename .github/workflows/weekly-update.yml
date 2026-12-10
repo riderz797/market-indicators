@@ -46,12 +46,6 @@ jobs:
         continue-on-error: true
         run: python fetch_capital_flows.py
 
-      - name: Run Market Cycle Clock update
-        continue-on-error: true
-        # Rebuilds the full weekly history from yfinance each run (small: 13
-        # funds since 2011) and bakes it into market_cycle_clock.html.
-        run: python fetch_cycle_clock.py
-
       - name: Run Yield Curve Regime update
         continue-on-error: true
         # FRED 2-year/10-year Treasury yields + Yahoo fund prices -> regimes and the
@@ -74,7 +68,7 @@ jobs:
           fi
           python fetch_macro_cycle.py
 
-      - name: Bake Strategy Board and Heat Map inputs
+      - name: Bake Heat Map inputs
         continue-on-error: true
         # Derived from the pages rebuilt above (Acumen, BTC liquidity) and
         # snider_data.json — must run after rebuild_all and fetch_snider.

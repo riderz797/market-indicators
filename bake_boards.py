@@ -1,9 +1,9 @@
 """
 bake_boards.py
-Refreshes the BAKED input blocks on the two pages that have no data of their
-own — the Strategy Trigger Board and the Heat Map Corroboration page.
+Refreshes the BAKED input block on the Heat Map Corroboration page, which has
+no data of its own.
 
-Both pages read values derived by other indicators. This script pulls them from
+The page reads values derived by other indicators. This script pulls them from
 those indicators' already-generated outputs, so run it AFTER rebuild_all.py and
 fetch_snider.py:
 
@@ -24,7 +24,6 @@ import re
 BASE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *parts: os.path.join(BASE, *parts)
 
-STRATEGY = P('indicators', 'tools', 'strategy_board.html')
 HEATMAP  = P('indicators', 'macro', 'heatmap_corroboration.html')
 
 # Must match btc_liquidity_script.js
@@ -180,22 +179,6 @@ def main():
     print(f"btcliq roc13w={bl['roc13w']} log_gap={bl['log_gap']} tier={bl['tier']} "
           f"({bl['as_of']}, M2 through {bl['m2_through']})")
     print(f"snider {sn['quadrant']} ({sn['as_of']}) | dale {dl['regime']} ({dl['as_of']})")
-
-    replace_baked_const(STRATEGY, f'''const BAKED = {{
-  as_of: {js(as_of)},
-  acumen: {{
-    z:     {ac['z']},              // meta.latest_lqi_z
-    as_of: {js(ac['as_of'])}        // meta.last_equity_date
-  }},
-  btcliq: {{
-    roc13w:   {bl['roc13w']},
-    thrust:   {SIGNAL_Q4_ROC},
-    log_gap: {bl['log_gap']},
-    as_of:   {js(bl['as_of'])},
-    m2_through: {js(bl['m2_through'])}   // last month of published M2; held flat after
-  }}
-}};
-''')
 
     replace_baked_const(HEATMAP, f'''const BAKED = {{
   as_of: {js(as_of)},

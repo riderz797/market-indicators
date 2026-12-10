@@ -27,7 +27,7 @@ current year, taken from the asset's `live` Yahoo symbol where it has one (the
 same series the page tops up from in-browser). If a history source fails, the
 complete years already baked are reused — they never change.
 
-Run:  python bake_seasonality.py   (daily via daily-move-update.yml, and weekly)
+Run:  python bake_seasonality.py   (daily via daily-seasonality-update.yml, and weekly)
 Requires: requests  (pip install requests)
 """
 
@@ -222,7 +222,7 @@ def build(spec):
         # Complete years plus the partial current year. The page draws the
         # current year from here, then tops it up in-browser when a live feed
         # answers — so a dead CORS proxy no longer leaves the year blank.
-        # Re-baked daily by daily-move-update.yml to keep the partial year fresh.
+        # Re-baked daily by daily-seasonality-update.yml to keep the partial year fresh.
         "years": {y: years[y] for y in complete},
     }
     if str(current_year) in years:

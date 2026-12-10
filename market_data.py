@@ -5,10 +5,7 @@ Shared price-history fetchers for the indicator build scripts.
 Every source here returns the same shape — a date-ascending list of
 (YYYY-MM-DD, float) — so callers can treat them interchangeably.
 
-Currently used by bake_seasonality.py. fetch_daily_move.py still carries its
-own near-identical copies of fetch_yahoo / fetch_fred / fetch_lbma_gold; those
-should move here too, but it is deployed and working, so that consolidation is
-left as a separate change rather than folded into an unrelated feature.
+Currently used by bake_seasonality.py.
 """
 
 import math
