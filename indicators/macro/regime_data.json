@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-01",
-  "updated_utc": "2026-12-07T22:40:01Z",
+  "updated_utc": "2026-12-15T06:23:43Z",
   "baseline": "2015-2019 trend",
   "regime": "INFLATION",
   "growth": {
@@ -9,23 +9,23 @@
   },
   "inflation": {
     "dir": "Rising",
-    "score": 2.52
+    "score": 2.68
   },
   "market_regime": "INFLATION",
-  "market_regime_raw": "INFLATION",
+  "market_regime_raw": "DEFLATION",
   "shares": {
-    "GOLDILOCKS": 9,
-    "REFLATION": 6,
-    "INFLATION": 43,
-    "DEFLATION": 42
+    "GOLDILOCKS": 15,
+    "REFLATION": 0,
+    "INFLATION": 36,
+    "DEFLATION": 49
   },
-  "signal_strength": 43,
+  "signal_strength": 49,
   "risk_on_prob": 15,
   "n_markets": 17,
   "persistence": {
     "filter_weeks": 3,
-    "pending_regime": null,
-    "pending_weeks": 0,
+    "pending_regime": "DEFLATION",
+    "pending_weeks": 1,
     "confirmed_since": "2026-10-12"
   },
   "components": {
@@ -63,9 +63,9 @@
         "score": 3.0
       },
       "Core CPI": {
-        "yoy": 2.87,
-        "accel6m": -0.12,
-        "score": 2.04
+        "yoy": 2.93,
+        "accel6m": -0.03,
+        "score": 2.36
       }
     },
     "markets": [
@@ -151,18 +151,18 @@
       },
       {
         "name": "Long Bonds",
-        "mom": "down",
+        "mom": "up",
         "confirms": [
-          "REFLATION",
-          "INFLATION"
+          "GOLDILOCKS",
+          "DEFLATION"
         ]
       },
       {
         "name": "7-10y Treasurys",
-        "mom": "down",
+        "mom": "up",
         "confirms": [
-          "REFLATION",
-          "INFLATION"
+          "GOLDILOCKS",
+          "DEFLATION"
         ]
       },
       {
