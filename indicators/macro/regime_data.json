@@ -1,31 +1,31 @@
 {
   "as_of": "2026-11-01",
-  "updated_utc": "2026-12-15T06:23:43Z",
+  "updated_utc": "2026-12-21T18:45:56Z",
   "baseline": "2015-2019 trend",
   "regime": "INFLATION",
   "growth": {
     "dir": "Slowing",
-    "score": -0.04
+    "score": -0.14
   },
   "inflation": {
     "dir": "Rising",
     "score": 2.68
   },
   "market_regime": "INFLATION",
-  "market_regime_raw": "DEFLATION",
+  "market_regime_raw": "INFLATION",
   "shares": {
-    "GOLDILOCKS": 15,
-    "REFLATION": 0,
-    "INFLATION": 36,
-    "DEFLATION": 49
+    "GOLDILOCKS": 12,
+    "REFLATION": 9,
+    "INFLATION": 40,
+    "DEFLATION": 39
   },
-  "signal_strength": 49,
-  "risk_on_prob": 15,
+  "signal_strength": 40,
+  "risk_on_prob": 21,
   "n_markets": 17,
   "persistence": {
     "filter_weeks": 3,
-    "pending_regime": "DEFLATION",
-    "pending_weeks": 1,
+    "pending_regime": null,
+    "pending_weeks": 0,
     "confirmed_since": "2026-10-12"
   },
   "components": {
@@ -41,9 +41,9 @@
         "score": -1.02
       },
       "Industrial Production": {
-        "yoy": 1.66,
-        "accel6m": 0.83,
-        "score": 0.57
+        "yoy": 1.84,
+        "accel6m": 0.63,
+        "score": 0.58
       },
       "Real Mfg & Trade Sales": {
         "yoy": 3.26,
@@ -51,9 +51,9 @@
         "score": 1.08
       },
       "Real Retail Sales": {
-        "yoy": 2.61,
-        "accel6m": 2.37,
-        "score": 1.49
+        "yoy": 2.42,
+        "accel6m": 1.56,
+        "score": 1.02
       }
     },
     "inflation": {
@@ -151,18 +151,18 @@
       },
       {
         "name": "Long Bonds",
-        "mom": "up",
+        "mom": "down",
         "confirms": [
-          "GOLDILOCKS",
-          "DEFLATION"
+          "REFLATION",
+          "INFLATION"
         ]
       },
       {
         "name": "7-10y Treasurys",
-        "mom": "up",
+        "mom": "down",
         "confirms": [
-          "GOLDILOCKS",
-          "DEFLATION"
+          "REFLATION",
+          "INFLATION"
         ]
       },
       {
@@ -190,10 +190,10 @@
       },
       {
         "name": "Cyclicals / Defensives",
-        "mom": "down",
+        "mom": "up",
         "confirms": [
-          "INFLATION",
-          "DEFLATION"
+          "GOLDILOCKS",
+          "REFLATION"
         ]
       },
       {
